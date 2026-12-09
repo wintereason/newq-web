@@ -1,0 +1,287 @@
+/* Collectible Character ID Card inspired by the burgundy card reference */
+.content[data-page="character"] .char-id-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.92fr);
+  gap: clamp(16px, 3vw, 28px);
+  padding: clamp(18px, 2.8vw, 28px);
+  margin: 0 0 18px;
+  border-radius: 24px;
+  border: 2px solid #260d14;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(168, 72, 98, 0.24), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(128, 42, 68, 0.26), transparent 50%),
+    linear-gradient(155deg, #4b1b28 0%, #37111c 56%, #290b14 100%);
+  color: #fcebed;
+  box-shadow: 0 16px 36px rgba(34, 9, 17, 0.28), inset 0 1px 0 rgba(255, 224, 230, 0.14);
+  overflow: hidden;
+}
+
+.char-id-sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.char-id-left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.char-id-top-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.char-id-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 56px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #fde8ea;
+  border: 2px solid #2b0f17;
+  color: #5b2333;
+  font: 800 1.45rem/1 var(--heading);
+  letter-spacing: -0.03em;
+  box-shadow: 0 3px 0 #240a11;
+}
+
+.char-id-circle-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #fde8ea;
+  border: 1.5px solid #2b0f17;
+  color: #4f1d2b;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.char-id-circle-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.char-id-stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #fde8ea;
+  border: 1.5px dashed #7a3b4e;
+  color: #4b1b28;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.char-id-fields {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 0.98rem;
+}
+
+.char-id-fields li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.char-id-dot {
+  color: #f7c7cf;
+  font-weight: 700;
+}
+
+.char-id-key {
+  min-width: 92px;
+  color: #f3cdd3;
+  font-weight: 600;
+}
+
+.char-id-val {
+  color: #fff6f7;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.char-id-quote {
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(25, 7, 13, 0.36);
+  border: 1px solid rgba(253, 232, 234, 0.16);
+  color: #fbdce1;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.char-id-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(253, 232, 234, 0.12);
+}
+
+.char-id-barcode-wrap {
+  display: grid;
+  gap: 4px;
+}
+
+.char-id-barcode {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 30px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fde8ea;
+}
+
+.char-id-barcode i {
+  display: block;
+  background: #2b0f17;
+  border-radius: 1px;
+}
+
+.char-id-date {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: #e9bfc7;
+  font-weight: 650;
+}
+
+.char-id-doodles {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fde8ea;
+  margin-left: auto;
+}
+
+.char-id-doodles svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Right portrait frame with dashed border */
+.char-id-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.char-id-portrait-frame {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  border-radius: 18px;
+  padding: 14px;
+  border: 2px dashed rgba(253, 232, 234, 0.68);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(212, 146, 164, 0.34), rgba(102, 48, 64, 0.75) 75%),
+    #643140;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.char-id-portrait-frame[data-theme="cyber"],
+.char-id-portrait-frame[data-theme="neon"] {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(96, 165, 250, 0.25), rgba(31, 24, 48, 0.88) 78%),
+    #251832;
+}
+
+.char-id-portrait-frame .chibi {
+  width: clamp(136px, 16vw, 184px);
+  filter: drop-shadow(0 10px 18px rgba(24, 6, 12, 0.35));
+}
+
+.char-id-portrait-frame .stage-cloud {
+  z-index: 3;
+}
+
+.char-id-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.content[data-page="character"] .char-id-actions button {
+  flex: 1 1 auto;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.content[data-page="character"] .char-id-actions .char-say-btn {
+  background: #fde8ea;
+  border-color: #fde8ea;
+  color: #3f1521;
+}
+
+.content[data-page="character"] .char-id-actions .char-say-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.content[data-page="character"] .char-id-actions .char-auto-btn {
+  background: rgba(253, 232, 234, 0.12);
+  border-color: rgba(253, 232, 234, 0.28);
+  color: #fde8ea;
+}
+
+.content[data-page="character"] .char-id-actions .char-auto-btn:hover:not(:disabled) {
+  background: rgba(253, 232, 234, 0.22);
+}
+
+.char-expr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff9fa;
+  border: 1px solid #eed5da;
+}
+
+.char-expr-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5b2333;
+  margin-right: 4px;
+}
+
+@media (max-width: 720px) {
+  .content[data-page="character"] .char-id-card {
+    grid-template-columns: 1fr;
+  }
+}

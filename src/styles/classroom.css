@@ -1,0 +1,230 @@
+﻿/* Teacher selection and the illustrated classroom. */
+.teacher-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 12px; margin: 12px 0; }
+.teacher-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--panel); text-align: center; cursor: pointer; }
+.teacher-card:hover, .teacher-card.on { border-color: var(--accent); }
+.teacher-card.on { background: var(--accent-soft); }
+.teacher-card small { color: var(--muted); }
+.teacher-card .card-stage { width: 120px; height: 130px; }
+
+.classroom { --class-ink: #302b31; --class-paper: #fffaf2; --class-rule: #deccba; display: grid; gap: 14px; min-width: 0; }
+.class-scene-head, .learning-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; }
+.class-scene-head h1, .learning-heading h1 { margin: 0; font: 700 clamp(1.4rem, 3vw, 2.15rem)/1.14 Georgia, Cambria, serif; letter-spacing: -.035em; }
+.class-scene-head p { margin: 4px 0 0; color: var(--muted); }
+.learning-heading h1 { margin-right: auto; }
+:is(.learning-options, .class-tools) { position: relative; }
+:is(.learning-options, .class-tools) > summary { list-style: none; border: 1px solid var(--line); background: var(--panel); padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+:is(.learning-options, .class-tools) > summary::after { content: " ▾"; margin-left: .25em; }
+:is(.learning-options, .class-tools)[open] > summary::after { content: " ▴"; }
+.learning-options-body { position: absolute; z-index: 5; inset: calc(100% + 6px) 0 auto auto; width: min(320px, calc(100vw - 38px)); max-height: min(65vh, 465px); overflow: auto; box-sizing: border-box; display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 12px 30px #26233b33; }
+.learning-options-body select { width: 100%; }
+.learning-options-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.learning-suboptions { border-top: 1px solid var(--line); padding-top: 8px; }
+.learning-suboptions summary { cursor: pointer; }
+.learning-suboptions > summary { margin-bottom: 10px; }
+
+.class-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 24%);
+  align-items: end;
+  gap: clamp(9px, 1.5vw, 18px);
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid #33202a38;
+  border-radius: 24px;
+  background: linear-gradient(0deg, #39282e6b, transparent 62%), url("../../assets/scene/newq-language-room.webp") center bottom / cover;
+  box-shadow: 0 12px 30px #35293726;
+}
+.classroom .smartboard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: clamp(180px, 28vh, 255px);
+  box-sizing: border-box;
+  padding: clamp(10px, 1.6vw, 20px);
+  overflow-wrap: anywhere;
+  color: #fff5e6;
+  background: linear-gradient(155deg, #364d44, #243931 77%);
+  border: 5px solid #aa7c55;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px #e4b78b45, 0 10px 20px #2c202a58;
+}
+.board-slide { display: grid; gap: 5px; }
+.board-illustration { display: grid; grid-template-columns: repeat(6, minmax(0, 56px)); gap: 6px; margin: 8px 0; }
+.board-illustration img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.board-illustration figcaption { grid-column: 1 / -1; font-size: .88rem; color: #f2d8b6; }
+.board-title { font-weight: 650; }
+.board-title small { display: block; margin-top: 2px; font-weight: 400; color: #dfdfcb; }
+.board-main { font-size: clamp(2rem, min(5vw, 9vh), 4rem); line-height: 1.12; color: var(--board-accent, #ffdfae); }
+.board-roman, .board-meaning { font-size: clamp(1rem, 2.1vw, 1.45rem); }
+.board-guide { color: #f2d8b6; }
+.board-example { border: 1px solid #fff5e655; border-radius: 8px; padding: 6px 9px; margin-top: 4px; }
+.board-example[aria-current="true"] { border-color: #f2d8b6; background: #ffffff15; }
+.board-example-label { display: block; color: #f2d8b6; font-size: .78rem; }
+.board-line { line-height: 1.5; white-space: pre-line; }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 85px), 1fr)); gap: 6px; }
+.board-grid .tile { display: grid; text-align: center; padding: 5px; border: 1px solid #fff5e655; border-radius: 7px; font-size: 1.15rem; }
+.board-grid .tile small { font-size: .78rem; }
+.board-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: #e0dfcd; font-size: .78rem; }
+
+.teacher-seat { display: grid; place-items: end center; min-width: 0; padding-bottom: 12px; }
+.class-scene > .teacher-seat { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+.class-teacher { position: relative; display: grid; width: 100%; place-items: end center; }
+.class-teacher::before { content: ""; position: absolute; bottom: -3px; width: min(95%, 193px); height: 10px; border-radius: 50%; background: #8f5e3b; border-bottom: 3px solid #66402a; box-shadow: 0 4px 8px #39251e66; }
+.classroom .class-teacher .chibi { width: min(100%, clamp(130px, 16vw, 172px)); position: relative; filter: drop-shadow(0 4px 4px #36262e52); }
+
+.class-dialogue { grid-column: 1; display: grid; align-items: start; gap: 6px; padding: clamp(9px, 1.5vw, 16px); color: var(--class-ink); background: linear-gradient(110deg, #fffaf4, #faecde); border: 1px solid #f4dfca; border-radius: 12px; box-shadow: 0 6px 16px #2f252e3d; }
+.class-speaker { width: fit-content; padding-bottom: 3px; border-bottom: 2px solid #bd795d; font: 700 1.14rem Georgia, serif; color: #583829; }
+.class-line { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.45; }
+.class-transport, .class-tool-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.class-transport { justify-content: flex-start; }
+.classroom .class-transport button, .classroom .class-tools > summary { color: var(--class-ink); border-color: var(--class-rule); background: var(--class-paper); }
+.classroom .class-transport .class-play { color: #fffaf2; border-color: #4b3a46; background: #4b3a46; }
+.classroom .class-voice-button[aria-pressed="true"] { color: var(--accent-ink); border-color: var(--accent); background: var(--accent); }
+.class-tools > summary { font-size: .85rem; }
+.class-tool-buttons { position: absolute; right: 0; bottom: calc(100% + 5px); z-index: 2; width: min(225px, 65vw); padding: 8px; background: var(--class-paper); border: 1px solid var(--class-rule); border-radius: 10px; box-shadow: 0 6px 16px #2f252e28; }
+
+.content.glass-workspace[data-page="learn"]:has(.classroom-conversation) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.classroom-split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 26px); }
+.class-lesson-side { display: grid; align-content: start; gap: 10px; min-width: 0; }
+.class-desk-scene {
+  --desk-width: min(100cqw, 340cqh);
+  /* The tabletop starts 11.7% of the artwork's width above its bottom edge. */
+  --desk-surface: calc(var(--desk-width) * .117);
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(230px, 34vh, 410px);
+  border: 1px solid #ad8766;
+  border-radius: 20px;
+  background: linear-gradient(0deg, #49301942, transparent 60%), url("../../assets/scene/newq-language-room.webp") center 40% / cover;
+}
+.class-desk-scene > .class-desk-teacher {
+  /* Keep the head inside the scene and conceal the lower body behind the desk. */
+  --teacher-width: min(clamp(160px, 44cqw, 340px), calc((100cqh - var(--desk-surface) - 14px) / .75));
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 calc(var(--desk-surface) - var(--teacher-width) * .5);
+}
+.class-desk-scene > .class-desk-teacher .chibi {
+  width: var(--teacher-width);
+  filter: drop-shadow(0 5px 6px #36262e50);
+}
+.class-desk-prop {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  width: var(--desk-width);
+  margin-inline: auto;
+  aspect-ratio: 3 / 1;
+  background: url("../../assets/scene/newq-classroom-desk.webp") center bottom / 100% auto no-repeat;
+  pointer-events: none;
+}
+.classroom-conversation .class-dialogue { grid-column: auto; }
+.classroom-conversation .smartboard { min-height: 0; }
+.class-conversation-panel {
+  display: grid;
+  grid-template-rows: auto minmax(180px, 1fr) auto;
+  min-width: 0;
+  min-height: max(450px, calc(100dvh - 220px));
+  align-self: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--glass-surface, var(--panel));
+  box-shadow: var(--glass-shadow);
+}
+.class-transcript-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.class-transcript-head h2 { margin: 0; font: 700 1.25rem Georgia, Cambria, serif; }
+.class-transcript-head .class-voice-button { font-weight: 650; }
+.class-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  margin: 0;
+  padding: 14px;
+  list-style: none;
+  contain: size;
+  scrollbar-gutter: stable;
+}
+.class-transcript li {
+  align-self: flex-start;
+  display: grid;
+  gap: 3px;
+  max-width: 92%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px 13px 13px 4px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.class-transcript li[data-learner="true"] {
+  align-self: flex-end;
+  border-radius: 13px 13px 4px 13px;
+  background: var(--accent-soft);
+}
+.class-transcript strong { font-size: .82rem; color: var(--muted); }
+.class-transcript span { white-space: pre-wrap; }
+.class-transcript li.class-transcript-empty { border: 0; background: transparent; padding: 0; color: var(--muted); }
+.class-conversation-panel .class-composer { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 14px; }
+.class-conversation-panel .class-notice { padding: 0 14px 12px; overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .classroom-split { grid-template-columns: minmax(0, 1fr); }
+  .class-conversation-panel { min-height: clamp(340px, 63dvh, 540px); }
+}
+.class-composer { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px; }
+.classroom .class-composer textarea { width: 100%; min-height: 42px; box-sizing: border-box; resize: vertical; }
+.class-composer-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; }
+.class-composer-status { margin-right: auto; color: var(--muted); font-size: .9rem; }
+.class-notice { margin: 0; font-size: .9rem; color: var(--muted); }
+.classroom .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.learn-mode-bar { display: flex; justify-content: space-between; gap: 10px 16px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+.learn-mode-bar nav { display: flex; flex-wrap: wrap; gap: 5px; padding: 5px; background: var(--side); border: 1px solid var(--line); border-radius: 16px; }
+.learn-mode-bar nav button { border-color: transparent; background: transparent; }
+.learn-mode-bar nav button[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.learn-character { display: flex; flex-wrap: wrap; gap: 6px 9px; align-items: center; color: var(--muted); }
+.learn-workspace .lesson[data-recommended="true"] { border-inline-start: 4px solid var(--accent); }
+.speaking-board { margin-block: 16px; }
+.speaking-board .class-scene-head h2 { margin: 0; font: 700 clamp(1.35rem, 2.8vw, 2.1rem)/1.14 Georgia, Cambria, serif; }
+.practice-transport { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 16px; }
+.practice-transport .field { margin: 0; }
+.phrase-practice { min-width: 0; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
+.phrase-practice p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.phrase-practice details { margin-top: 8px; }
+.phrase-practice input { flex: 1; }
+.phrase-feedback { padding: 7px 10px; color: var(--ink); background: var(--accent-soft); border-radius: 8px; overflow-wrap: anywhere; }
+.phrase-practice .phrase-feedback { margin-top: 8px; }
+.class-stage-challenge { margin-bottom: 15px; }
+
+@media (max-width: 560px) {
+  .practice-transport { grid-template-columns: minmax(0, 1fr); }
+  .class-scene { grid-template-columns: minmax(0, 1fr) minmax(68px, 24%); gap: 9px; border-radius: 16px; }
+  .classroom .smartboard { min-height: 172px; border-width: 3px; }
+  .class-scene > .teacher-seat { grid-row: 1; padding-bottom: 7px; }
+  .class-dialogue { grid-column: 1 / -1; }
+  .class-transport { justify-content: flex-start; }
+  .learning-options-body { position: static; max-width: 100%; margin-top: 6px; }
+}
+@media (max-height: 650px) and (min-width: 561px) {
+  .classroom { gap: 9px; }
+  .classroom .smartboard { min-height: 152px; }
+  .class-scene { padding: 10px; }
+}

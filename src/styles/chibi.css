@@ -1,0 +1,24 @@
+.chibi {
+  display: block;
+  width: var(--chibi-width, 72px);
+  aspect-ratio: 4 / 5;
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+}
+.chibi-pose {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  transform-origin: center bottom;
+}
+.chibi[data-motion="full"] .chibi-pose { animation: chibi-settle .22s ease-out; }
+@keyframes chibi-settle {
+  from { transform: translateY(1px) scale(.986); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chibi[data-motion="full"] .chibi-pose { animation: none; }
+}

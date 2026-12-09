@@ -1,0 +1,314 @@
+/* Page refresh for the activity and preference screens. Home and Study Hub keep
+   their existing visual systems; this only applies when a glass workspace exists. */
+.site-app.glass-shell:has(.glass-workspace[data-page]) {
+  --bg: #f5f7fb;
+  --panel: #fff;
+  --side: #f1f3f8;
+  --ink: #1b2334;
+  --muted: #667085;
+  --line: #e1e6ef;
+  --field-surface: #fff;
+  --control-line: #d7deea;
+  --accent: #4169e8;
+  --accent-hover: #3157d4;
+  --accent-ink: #fff;
+  --accent-soft: #edf2ff;
+  --action-fill: linear-gradient(135deg, #5278f4, #3b5fd8);
+  --focus: #4267df;
+  --glass-canvas: radial-gradient(ellipse at 85% 0%, #eaf0ff 0, transparent 46%), #f5f7fb;
+  --glass-surface: #fff;
+  --glass-nested: #f7f9fd;
+  --glass-edge: #e1e6ef;
+  --glass-shadow: 0 5px 20px #233c6d0a, inset 0 1px #fff;
+  --section-color: #273b70;
+  --section-soft: #eef3ff;
+  background: var(--glass-canvas);
+  color: var(--ink);
+}
+
+.site-app.glass-shell:has(.glass-workspace[data-page]) .app-sidebar {
+  background: #f8f9fc;
+  border-color: #e6e9f0;
+}
+.site-app.glass-shell:has(.glass-workspace[data-page]) .sidebar-item[aria-current="page"] {
+  color: #3159d2;
+  background: #eaf0ff;
+  box-shadow: inset 3px 0 #5278f4;
+}
+.site-app.glass-shell:has(.glass-workspace[data-page]) .sidebar-item.subtle[aria-current="page"] {
+  background: #eef2fa;
+  box-shadow: inset 3px 0 #a7b7e8;
+}
+.site-app.glass-shell:has(.glass-workspace[data-page]) .site-brand-mark {
+  background: linear-gradient(145deg, #416cf0, #8a61df);
+  box-shadow: 0 4px 12px #496ce72e;
+}
+
+.content.glass-workspace {
+  border-color: #ffffff;
+  background: #ffffffbd;
+  box-shadow: 0 18px 54px #243a660d, 0 1px 3px #243a6608;
+}
+.workspace-avatar {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  margin: 2px 0 9px;
+}
+.workspace-avatar img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #f2f5ff;
+  box-shadow: 0 2px 10px #3449781c, 0 0 0 1px #e2e8f5;
+}
+
+.content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head),
+.studio.glass-shell .studio-head {
+  min-height: 0;
+  padding: clamp(18px, 2.6vw, 28px) clamp(18px, 3vw, 34px);
+  margin: 0 0 18px;
+  border: 1px solid #e4e9f3;
+  border-radius: 19px;
+  background: linear-gradient(115deg, #fff 8%, #f8faff 70%, #f1f5ff);
+  box-shadow: 0 4px 16px #223b6d08, inset 0 1px #fff;
+  text-align: center;
+}
+.content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head) h1,
+.studio.glass-shell .studio-head h1 {
+  color: #1b2334;
+  font: 730 clamp(1.55rem, 2.6vw, 2.25rem)/1.18 "Segoe UI", Inter, system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
+.content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head) .lead,
+.studio.glass-shell .studio-head .sub {
+  max-width: 66ch;
+  margin: 5px auto 0;
+  color: #65718a;
+  font-size: .96rem;
+}
+
+.content.glass-workspace :is(.panel, fieldset:not(.chips), .task-panel),
+.content.glass-workspace .char-id-card {
+  border: 1px solid #e3e8f1;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 18px #263d6c09;
+}
+.content.glass-workspace :is(.panel, fieldset:not(.chips)) { padding: clamp(16px, 2vw, 23px); }
+.content.glass-workspace fieldset:not(.chips) legend {
+  color: #263b70;
+  font-size: .96rem;
+  font-weight: 700;
+}
+.content.glass-workspace :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"], input[type="number"], select, textarea) {
+  border-color: #d8e0ed;
+  border-radius: 11px;
+  background: #fbfcff;
+  box-shadow: inset 0 1px 2px #1d315006;
+}
+.content.glass-workspace :is(input, select, textarea):focus-visible {
+  border-color: #6d8af0;
+  box-shadow: 0 0 0 3px #5278f422;
+}
+.content.glass-workspace button:not(.primary),
+.studio.glass-shell button:not(.primary) {
+  border-color: #dce3ee;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.content.glass-workspace button:not(:disabled):hover,
+.studio.glass-shell button:not(:disabled):hover {
+  border-color: #b9c8f3;
+  background: #f7f9ff;
+  box-shadow: 0 3px 10px #334e8910;
+}
+.content.glass-workspace button.primary,
+.studio.glass-shell button.primary {
+  border-color: #4169e8;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #5278f4, #3b5fd8);
+  box-shadow: 0 5px 12px #4169e82a;
+}
+.content.glass-workspace button.primary:hover:not(:disabled),
+.studio.glass-shell button.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #466ce8, #3157d4);
+  box-shadow: 0 6px 16px #4169e83a;
+}
+.content.glass-workspace .choice {
+  border: 1px solid #e1e7f1;
+  border-radius: 14px;
+  background: #fff;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.content.glass-workspace .choice.on {
+  border-color: #7691ee;
+  background: #f4f7ff;
+  box-shadow: 0 0 0 2px #5278f414;
+}
+.content.glass-workspace .notice { background: #f0f5ff; border-color: #dbe5fb; }
+.content.glass-workspace .switch i { border-color: #cbd4e3; background: #dfe5ef; }
+.content.glass-workspace .switch input:checked + i { background: #4169e8; border-color: #4169e8; }
+
+/* Activity pages */
+.content.glass-workspace[data-page="ask"] .ask-workspace { max-width: 920px; margin-inline: auto; }
+.content.glass-workspace[data-page="ask"] .ask-composer {
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: 19px;
+  background: linear-gradient(145deg, #fff, #fbfcff);
+}
+.content.glass-workspace[data-page="ask"] .ask-input input { min-height: 48px; font-size: 1rem; }
+.content.glass-workspace[data-page="ask"] .ask-examples { gap: 8px; margin-top: 13px; }
+.content.glass-workspace[data-page="ask"] .ask-examples button {
+  border-radius: 999px;
+  background: #f8faff;
+  color: #465675;
+}
+.content.glass-workspace[data-page="ask"] .taskarea { margin-top: 16px; }
+.content.glass-workspace[data-page="ask"] .taskarea > * { border-radius: 16px; }
+
+.content.glass-workspace[data-page="learn"] .learn-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 13px;
+  margin-bottom: 15px;
+  border: 1px solid #e2e8f2;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 14px #263d6c08;
+}
+.content.glass-workspace[data-page="learn"] .learn-mode-bar nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.content.glass-workspace[data-page="learn"] .learn-mode-bar nav button {
+  min-height: 36px;
+  border-color: transparent;
+  background: transparent;
+  color: #5e6a82;
+}
+.content.glass-workspace[data-page="learn"] .learn-mode-bar nav button[aria-current="page"] {
+  border-color: #d8e2ff;
+  background: #edf2ff;
+  color: #315bd4;
+  font-weight: 700;
+}
+.content.glass-workspace[data-page="learn"] .learn-character { display: flex; align-items: center; gap: 8px; color: #65718a; font-size: .86rem; }
+.content.glass-workspace[data-page="learn"] .learn-head {
+  border-color: #e1e7f1;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #fff, #f6f8ff);
+  box-shadow: 0 5px 18px #263d6c09;
+}
+.content.glass-workspace[data-page="learn"] h1,
+.content.glass-workspace[data-page="learn"] h2 { font-family: "Segoe UI", Inter, system-ui, sans-serif; }
+.content.glass-workspace[data-page="learn"] .class-scene,
+.content.glass-workspace[data-page="learn"] .class-desk-scene {
+  border-color: #dce5f3;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px #283e6713;
+}
+.content.glass-workspace[data-page="learn"] .classroom .smartboard {
+  color: #233250;
+  background: linear-gradient(145deg, #f7f9ff, #e9efff);
+  border: 1px solid #d5e0f5;
+  border-radius: 14px;
+  box-shadow: inset 0 1px #fff, 0 5px 16px #283e6710;
+}
+.content.glass-workspace[data-page="learn"] :is(.board-title small, .board-guide, .board-illustration figcaption, .board-foot) { color: #687895; }
+.content.glass-workspace[data-page="learn"] .board-main { color: #315fdc; }
+.content.glass-workspace[data-page="learn"] .class-dialogue {
+  border-color: #e1e7f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px #283e670b;
+}
+.content.glass-workspace[data-page="learn"] .class-speaker { border-color: #8ba4ef; color: #334e9b; font-family: "Segoe UI", Inter, system-ui, sans-serif; }
+.content.glass-workspace[data-page="learn"] .class-desk-prop { filter: saturate(.78); }
+.content.glass-workspace[data-page="learn"] .class-teacher::before { background: #b9c7e9; border-color: #9cadcf; box-shadow: 0 3px 7px #283e671b; }
+.content.glass-workspace[data-page="learn"] .learn-next { border-inline-start-color: #5278f4; }
+.content.glass-workspace[data-page="learn"] .lesson { border-radius: 13px; }
+
+.content.glass-workspace[data-page="studio"] .studio-head { background: linear-gradient(115deg, #fff, #f6f8ff); }
+.content.glass-workspace[data-page="studio"] .studio-body { gap: 15px; }
+.content.glass-workspace[data-page="studio"] .studio-pane { border-radius: 16px; }
+.content.glass-workspace[data-page="studio"] .studio-pane-head { background: #f3f6fd; }
+
+.content.glass-workspace[data-page="record-dictation"] .web-tool {
+  width: min(100%, 780px);
+  margin-inline: auto;
+}
+.content.glass-workspace[data-page="record-dictation"] .web-tool-actions {
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e4e9f2;
+  border-radius: 15px;
+  background: #f9fbff;
+}
+.content.glass-workspace[data-page="record-dictation"] textarea { min-height: 190px; line-height: 1.65; }
+
+/* Character setup is a light collectible profile instead of a dark feature card. */
+.content.glass-workspace[data-page="character"] .char-id-card {
+  border-width: 1px;
+  border-color: #dbe4fa;
+  background: radial-gradient(circle at 85% 15%, #e9efff, transparent 42%), linear-gradient(130deg, #fff, #f6f8ff);
+  color: #202b46;
+  box-shadow: 0 8px 26px #344e8712;
+}
+.content.glass-workspace[data-page="character"] .char-id-card :is(.char-id-key, .char-id-quote) { color: #62708b; }
+.content.glass-workspace[data-page="character"] .char-id-card :is(.char-id-val, .char-id-date, .char-id-dot, .char-id-doodles) { color: #53668f; }
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-bottom { border-top-color: #e2e8f4; }
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-quote { background: #eef3ff; border-color: #dce5fb; }
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-number,
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-circle-badge,
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-stamp-badge {
+  background: #edf2ff;
+  border-color: #d6e0fa;
+  color: #354c88;
+  box-shadow: none;
+}
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-portrait-frame[data-theme="classic"],
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-portrait-frame[data-theme="pastel"] {
+  border-color: #bbc9ed;
+  background: radial-gradient(circle at 50% 36%, #fff, #e4ebff 78%);
+}
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-portrait-frame[data-theme="cyber"],
+.content.glass-workspace[data-page="character"] .char-id-card .char-id-portrait-frame[data-theme="neon"] {
+  border-color: #c8d2f0;
+}
+.content.glass-workspace[data-page="character"] .char-preview { gap: 14px; }
+.content.glass-workspace[data-page="character"] .char-preview .stage { background: radial-gradient(circle at 50% 35%, #eef3ff, #dfe8ff 75%); }
+
+/* Controls and option cards on all preference pages. */
+.content.glass-workspace[data-page="voice"] > .panel,
+.content.glass-workspace[data-page="voice"] > fieldset,
+.content.glass-workspace[data-page="dictation"] > fieldset,
+.content.glass-workspace[data-page="shortcut"] > fieldset,
+.content.glass-workspace[data-page="general"] > .panel,
+.content.glass-workspace[data-page="privacy"] > .panel,
+.content.glass-workspace[data-page="privacy"] > fieldset,
+.content.glass-workspace[data-page="workflows"] .ask-composer {
+  margin-bottom: 14px;
+}
+.content.glass-workspace[data-page="voice"] .choice,
+.content.glass-workspace[data-page="dictation"] .choice { padding: 13px 15px; }
+.content.glass-workspace[data-page="shortcut"] .subsection { padding: 12px 0; border-top: 1px solid #edf0f5; }
+.content.glass-workspace[data-page="shortcut"] .subsection:first-of-type { border-top: 0; }
+.content.glass-workspace[data-page="privacy"] .key-row { border-color: #edf0f5; }
+
+@media (max-width: 760px) {
+  .content.glass-workspace { width: calc(100% - 14px); margin: 7px auto; padding: 8px; border-radius: 19px; }
+  .workspace-avatar { height: 49px; margin-bottom: 7px; }
+  .workspace-avatar img { width: 46px; height: 46px; }
+  .content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head) { padding: 17px 14px; border-radius: 15px; }
+  .content.glass-workspace[data-page="learn"] .learn-mode-bar { align-items: stretch; }
+  .content.glass-workspace[data-page="learn"] .learn-character { width: 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content.glass-workspace button,
+  .content.glass-workspace .choice { transition: none; }
+}

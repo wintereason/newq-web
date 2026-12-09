@@ -1,0 +1,12 @@
+.cloud { --cloud: #fff; box-sizing: border-box; pointer-events: none; position: relative; width: max-content; max-width: 210px; padding: 12px 17px; color: #2a2e45; background: var(--cloud);
+  border-radius: 34px 38px 36px 32px / 30px 34px 36px 32px; font: 700 13.5px/1.35 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; text-align: center;
+  box-shadow: 0 8px 22px rgba(20, 24, 60, .28); animation: cloud-in .22s ease-out; }
+/* soft bumps on the top edge and a trail of small puffs toward the avatar, like the reference cloud */
+.cloud::before { content: ""; position: absolute; left: 14%; top: -9px; width: 34%; height: 22px; background: var(--cloud); border-radius: 50%; box-shadow: 70px -2px 0 -3px var(--cloud); }
+.cloud::after { content: ""; position: absolute; left: -13px; bottom: 6px; width: 15px; height: 15px; background: var(--cloud); border-radius: 50%; box-shadow: -11px 9px 0 -4px var(--cloud); }
+.dock.expanded .cloud { max-width: 248px; font-size: 14.5px; bottom: 52%; left: calc(100% + 16px); }
+.cloud-text { position: relative; z-index: 1; display: block; }
+.cloud mark { background: transparent; color: inherit; border-radius: 6px; box-shadow: 0 2px 0 #7a8cff; }
+.stage .stage-cloud { position: absolute; right: 8px; top: 14px; max-width: 52%; font-size: 13px; }
+@keyframes cloud-in { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }

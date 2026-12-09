@@ -1,0 +1,4 @@
+﻿Whisper Base model converted for Transformers.js by Xenova.
+Source: https://huggingface.co/Xenova/whisper-base/tree/64da57285918e20ea79ea5c88eed7197933abaa8
+License: Apache License 2.0.
+Original Whisper model: OpenAI, https://github.com/openai/whisper

@@ -1,0 +1,128 @@
+/* The Language Teacher: course, lessons, activities, goals and the final interview. Uses the Settings theme variables. */
+.learn-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.teacher-stage { flex: none; position: relative; width: 190px; height: 210px; }
+.avatar-stage { position: relative; display: grid; place-items: end center; }
+.avatar-stage .chibi { width: min(100%, 104px); }
+.avatar-stage .stage-cloud { position: absolute; right: calc(100% + 8px); top: 8px; max-width: 220px; }
+.mini-stage { width: 130px; height: 140px; }
+.aside-stage { display: flex; justify-content: flex-end; margin-top: -6px; }
+.tabs { display: flex; gap: 8px; align-items: center; margin: 8px 0 14px; flex-wrap: wrap; }
+.tabs .grow, .row .grow { flex: 1; }
+.row.between { justify-content: space-between; align-items: center; }
+.lessons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lesson { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.lesson.locked { background: var(--side); }
+.badge { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); margin-left: 6px; }
+.learn-workspace .badge.ok { background: color-mix(in srgb, var(--ok) 15%, var(--panel)); color: var(--ok); }
+.learn-workspace .badge.warn { background: color-mix(in srgb, var(--warn) 14%, var(--panel)); color: var(--warn); }
+.study { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.study .item { display: flex; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--bg); }
+.study .big { font-size: 1.9rem; line-height: 1.2; } .study .sub { color: var(--muted); } .study .ex { margin-top: 4px; font-size: .9rem; }
+.play, .mini { padding: 2px 10px; border-radius: 999px; } .play { align-self: flex-start; }
+.script-ko, .script-ja, .script-zh { font-family: "Malgun Gothic", "Yu Gothic UI", "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+.runner-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar-progress { width: 100%; height: 8px; margin: 8px 0; accent-color: var(--accent); }
+.qprompt { font-size: 2rem; margin: 10px 0; } .question .options { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.opt { font-size: 1.15rem; padding: 10px 18px; border-radius: 12px; } .opt.on { background: var(--accent); color: var(--accent-ink); } .opt.done { opacity: .7; border-style: dashed; }
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .board .col { display: flex; flex-direction: column; gap: 8px; } .board .hint { grid-column: 1 / -1; }
+.feedback { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); } .feedback.good { border-color: var(--ok); } .feedback.bad { border-color: var(--err); } .feedback.est { border-color: var(--warn); }
+.rec { animation: recpulse 1.2s infinite; } @keyframes recpulse { 50% { opacity: .7; } }
+.goals { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; } .goals progress { width: 100%; accent-color: var(--accent); }
+.scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; margin: 12px 0; }
+.scene { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 12px; } .scene small { color: var(--muted); } .scene.on { border-color: var(--accent); background: var(--accent-soft); }
+.chat { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 8px 2px; }
+.bubble { max-width: 82%; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); } .bubble.ai { align-self: flex-start; background: var(--bg); } .bubble.user { align-self: flex-end; background: var(--accent-soft); }
+.bubble .who { font-size: .75rem; color: var(--muted); } .bubble .line { font-size: 1.1rem; } .bubble .tr { color: var(--muted); font-size: .9rem; } .bubble .guides { display: flex; flex-direction: column; font-size: .82rem; color: var(--muted); margin-top: 4px; }
+.compose { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; } .compose input { flex: 1; }
+
+/* header: the title column holds the speech cloud IN FLOW, so it can never sit on top of the title; it stacks on narrow windows */
+.learn-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: start; }
+.learn-title { min-width: 0; }
+.learn-cloud { margin: 12px 18px 4px 4px; max-width: min(100%, 430px); text-align: left; }
+.learn-cloud::before { display: none; }
+.learn-cloud::after { left: auto; right: -14px; bottom: 10px; box-shadow: 11px 8px 0 -4px var(--cloud); }
+.teacher-stage { grid-column: 2; grid-row: 1; }
+@media (max-width: 1020px) { .teacher-stage { width: 150px; height: 168px; } }
+@media (max-width: 420px) {
+  .teacher-stage { width: 86px; height: 104px; }
+  .learn-head { gap: 8px; }
+  .learn-cloud { margin-right: 4px; }
+  .learn-cloud::after { display: none; }
+}
+.tag { display: inline-block; font-size: .8rem; padding: 1px 8px; border-radius: 999px; margin: 2px 0; }
+.tag.spoken { background: color-mix(in srgb, var(--ok) 22%, transparent); } .tag.typed { background: color-mix(in srgb, var(--warn) 22%, transparent); }
+
+/* Course workspace and interviews */
+.learn-head { align-items: center; padding: clamp(14px, 3vw, 24px); border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(110deg, var(--panel) 44%, var(--accent-soft)); }
+.learn-head .teacher-stage { width: clamp(88px, 14vw, 150px); height: clamp(120px, 16vw, 174px); }
+.learn-head .learn-title > .row { margin-top: 10px; }
+.learn-nav { padding: 8px; background: var(--side); border-radius: 10px; }
+.learn-nav select { min-width: 0; max-width: 100%; }
+.learn-nav .chip:not(.on) { background: transparent; border-color: transparent; }
+.learn-next { border-inline-start: 3px solid var(--accent); }
+.learn-next h2 { margin: 0 0 3px; }
+.learn-next p { margin: 0; color: var(--muted); }
+.course-progress { border-top: 1px solid var(--line); margin-top: 15px; padding-top: 12px; }
+.course-progress .row span { color: var(--muted); font-size: .84rem; }
+.course-progress progress { display: block; width: 100%; height: 8px; margin: 9px 0 6px; accent-color: var(--accent); }
+.lesson { background: var(--panel); align-items: flex-start; padding: 11px 13px; }
+.lesson > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.lesson .row { align-self: center; flex-shrink: 0; }
+.interview .chat { margin: 14px 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.interview .bubble { margin: 0; max-width: 88%; overflow-wrap: anywhere; }
+.interview .bubble.ai { background: var(--panel); }
+.interview .bubble .who { font-weight: 650; margin-bottom: 2px; }
+.interview .compose { border-top: 1px solid var(--line); padding-top: 12px; }
+.interview .compose input { min-width: min(100%, 160px); }
+.interview-summary { margin-top: 16px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.interview-summary.is-complete { border-inline-start: 3px solid var(--ok); }
+.interview-summary h3 { margin: 12px 0 8px; font: 650 1.02rem var(--heading); }
+.interview-outcome { margin: 0; }
+.interview-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 6px; margin: 0 0 10px; }
+.interview-metrics div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.interview-metrics dt { color: var(--muted); font-size: .78rem; line-height: 1.3; }
+.interview-metrics dd { margin: 0; font: 650 1.25rem var(--heading); font-variant-numeric: tabular-nums; }
+@media (max-width: 840px) {
+  .lesson { flex-wrap: wrap; }
+  .lesson .row { flex-shrink: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-workspace .rec { animation: none; }
+}
+
+/* A course map that keeps the existing lesson states and controls intact. */
+.learn-workspace .learn-head { border-radius: 24px; border-color: var(--line); background: linear-gradient(110deg, #edf0dd, #f8f5e9 55%, #fff2e4); box-shadow: 0 9px 26px #345ca912; }
+.learn-workspace .learn-head h1 { margin-top: 7px; }
+.learn-stats { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+.learn-stats span { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 11px; border: 1px solid #d7e4f7; border-radius: 12px; background: #ffffffc9; color: #4d6381; font-size: .83rem; }
+.learn-stats strong { color: var(--accent); font-size: 1.06rem; font-variant-numeric: tabular-nums; }
+.learn-workspace .learn-nav { border: 1px solid var(--line); border-radius: 15px; background: var(--side); }
+.learn-workspace .learn-nav .chip.on { color: var(--accent); background: #fff; border-color: var(--line); box-shadow: 0 3px 9px #345ca917; }
+.learn-workspace .learn-next { border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); background: var(--panel); }
+.learn-workspace .course-progress { border-top-color: var(--line); }
+.learn-workspace progress { height: 10px; accent-color: var(--accent); }
+.learn-workspace .lessons { position: relative; gap: 12px; }
+.learn-workspace .lesson { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 15px; border-radius: 18px; box-shadow: 0 4px 12px #344c300b; }
+.learn-workspace .lesson > div:first-of-type { min-width: 0; overflow-wrap: anywhere; }
+.learn-workspace .lesson-number { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: var(--accent); background: var(--accent-soft); font-weight: 800; font-variant-numeric: tabular-nums; }
+.learn-workspace .lesson.passed .lesson-number { background: #ddf3e9; color: #17765b; }
+.learn-workspace .lesson.locked .lesson-number { background: var(--side); color: var(--muted); }
+.learn-workspace .lesson.in_progress { border-color: var(--control-line); background: var(--panel); }
+.learn-workspace .lesson .hint { margin: 4px 0 0; }
+.learn-workspace .study .item, .learn-workspace .scene { border-radius: 16px; background: var(--panel); }
+.learn-workspace .goals li { padding: 13px 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+@media (max-width: 780px) { .learn-workspace .lesson { grid-template-columns: 42px minmax(0, 1fr); } .learn-workspace .lesson > .row { grid-column: 2; margin: 0; } }
+@media (max-width: 420px) { .learn-stats span { flex: 1; } .learn-workspace .lesson { gap: 9px; padding: 11px; } }
+
+.learn-workspace .lesson.in_progress {
+  border-color: var(--section-color);
+  background: var(--section-soft);
+}
+.learn-workspace .learn-nav .chip.on {
+  border-color: var(--section-color);
+  background: var(--section-color);
+  color: #fff;
+}
+.learn-workspace .interview .chat { background: var(--glass-nested, var(--bg)); }
+.learn-workspace .interview-metrics div { border-radius: 11px; }
+.learn-workspace .interview-metrics dd { color: var(--section-color, var(--ink)); }

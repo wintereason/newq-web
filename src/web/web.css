@@ -1,0 +1,42 @@
+.web-tool { display: grid; gap: 0.75rem; justify-items: start; }
+.web-tool p, .web-tool h2 { margin: 0; }
+.web-tool form, .web-tool textarea { width: 100%; }
+.web-tool :is(input, textarea, select) { max-width: 100%; }
+.web-tool textarea { resize: vertical; }
+.web-tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; width: 100%; }
+.web-tool-actions input { flex: 1 1 15rem; min-width: 0; }
+.web-document-text { max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 0.75rem; }
+.web-task { margin-block-end: 1rem; }
+.web-task ol { margin: 0; padding-inline-start: 1.5rem; }
+.web-task [aria-current="step"] { font-weight: 650; }
+.site-app.voice-action-window { grid-template-columns: minmax(0, 1fr); }
+.voice-action-window .site-content { margin-inline: auto; }
+.voice-action-back { margin-block-end: 1rem; }
+.voice-action-link { text-decoration: underline; text-underline-offset: 0.2em; }
+.home-icon-chip.voice-action-link { text-decoration: none; }
+.voice-console {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+  max-width: 30rem;
+  color: var(--ink);
+}
+.voice-console[hidden] { display: none; }
+.voice-console-tools { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.voice-console h1 { margin: 0; font-size: 1.35rem; }
+.voice-console p { margin: 0; overflow-wrap: anywhere; }
+.voice-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 10rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+.voice-wave span { width: 3px; border-radius: 3px; background: var(--muted); }
+.voice-wave[data-active="true"] span { background: var(--accent); }
+.voice-hold-pad { touch-action: none; user-select: none; }
+.voice-last-command { color: var(--muted); }

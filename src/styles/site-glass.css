@@ -1,0 +1,185 @@
+.glass-shell {
+  --bg: #f9f6eb;
+  --panel: #fffdf5;
+  --side: #eeeede;
+  --ink: #26382c;
+  --muted: #4f5d4c;
+  --line: #d2d8c1;
+  --field-surface: #fffdf7;
+  --control-line: #b7c3a9;
+  --accent: #38583b;
+  --accent-hover: #2b482e;
+  --accent-ink: #fffdf4;
+  --accent-soft: #e4ecd8;
+  --action-fill: linear-gradient(145deg, #4a6c47, #38583b);
+  --focus: #315d40;
+  --glass-canvas: radial-gradient(ellipse at 88% 0%, #e2ebd2, transparent 61%), var(--bg);
+  --glass-surface: linear-gradient(155deg, #fffdf7, #f8f5e9);
+  --glass-nested: linear-gradient(145deg, #f8f5e9, #eef1e2);
+  --glass-edge: var(--line);
+  --glass-shadow: inset 0 1px #fff, 0 4px 16px #394f2b0d;
+  --glass-banner-art: url("../../assets/scene/newq-home-garden.webp");
+  --glass-banner-wash: #e5edd5a8;
+  --section-color: #35553b;
+  --section-soft: #e8efdb;
+  background: var(--glass-canvas);
+  color: var(--ink);
+}
+
+.content.glass-workspace {
+  max-width: 1240px;
+  width: min(calc(100% - clamp(20px, 6vw, 96px)), 1240px);
+  min-height: 0;
+  margin: clamp(12px, 3vw, 34px) auto;
+  padding: clamp(8px, 2.2vw, 26px);
+  border: 1px solid #fffdf4;
+  border-radius: 28px;
+  background: #fffcf1d9;
+  box-shadow: 0 18px 55px #344c3014, 0 1px 4px #344c300c;
+  backdrop-filter: blur(16px);
+  scrollbar-color: #a7b197 transparent;
+}
+
+.glass-workspace[data-page="study"] {
+  --glass-banner-wash: #efe1c6a8;
+  --section-color: #615037;
+  --section-soft: #f1e9d7;
+}
+.glass-workspace[data-page="learn"] {
+  --glass-banner-wash: #dce9c894;
+  --section-color: #3a5843;
+  --section-soft: #e7efdc;
+}
+.glass-workspace[data-page="studio"], .studio.glass-shell {
+  --glass-banner-wash: #f3dfc3a0;
+  --section-color: #6d503c;
+  --section-soft: #f3e9da;
+}
+.glass-workspace[data-page="character"] {
+  --glass-banner-wash: #eee7c8a8;
+}
+
+.content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head),
+.studio.glass-shell .studio-head {
+  position: relative;
+  display: flow-root;
+  min-height: 125px;
+  padding: clamp(20px, 3.3vw, 38px);
+  margin: 0 0 clamp(14px, 2vw, 24px);
+  border: 1px solid var(--glass-edge);
+  border-radius: 21px;
+  background: linear-gradient(100deg, #fffaf0 12%, #fffaf0ed 48%, var(--glass-banner-wash)),
+    var(--glass-banner-art) center 45% / cover no-repeat, #e4ecd8;
+  color: var(--ink);
+  box-shadow: var(--glass-shadow);
+}
+.content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head)::after { content: none; }
+.content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head) h1,
+.studio.glass-shell .studio-head h1 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font: 700 clamp(1.7rem, 3vw, 2.6rem)/1.14 Georgia, Cambria, serif;
+  letter-spacing: -.043em;
+  overflow-wrap: anywhere;
+}
+.content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head) .lead,
+.studio.glass-shell .studio-head .sub { margin: 0; max-width: 62ch; color: var(--muted); }
+.glass-workspace .ask-workspace { max-width: none; }
+
+.content.glass-workspace :is(.panel, fieldset:not(.chips), .task-panel) {
+  min-width: 0;
+  border-color: var(--glass-edge);
+  background: var(--glass-surface);
+  box-shadow: var(--glass-shadow);
+}
+.content.glass-workspace :is(.panel h2, legend) { color: var(--section-color); }
+.content.glass-workspace legend { overflow-wrap: anywhere; max-width: 100%; }
+.content.glass-workspace .notice { border-color: var(--glass-edge); background: var(--section-soft); }
+.content.glass-workspace .field { gap: 6px; }
+.content.glass-workspace :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"], input[type="number"], select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 38px;
+  background-color: var(--field-surface);
+  border-color: var(--control-line);
+  border-radius: 10px;
+}
+.glass-workspace :is(button, select, input, textarea, summary, a):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.content.glass-workspace button:not(.primary):hover:not(:disabled):not(.on) { border-color: var(--focus); }
+.content.glass-workspace button.primary,
+.studio.glass-shell button.primary { background: var(--action-fill); border-color: var(--accent); font-weight: 650; }
+.content.glass-workspace button.primary:hover:not(:disabled),
+.studio.glass-shell button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.content.glass-workspace :is(.choice.on, .opt.on) { border-color: var(--focus); background: var(--section-soft); }
+.content.glass-workspace .switch i { border: 1px solid #7f8c75; background: #9daa91; }
+.content.glass-workspace .switch input:checked + i { border-color: var(--accent); background: var(--accent); }
+.content.glass-workspace .switch i::after { inset: 2px auto auto 2px; }
+.content.glass-workspace .key-row { overflow-wrap: anywhere; }
+.content.glass-workspace :is(.study-answer, .learn-nav, .class-controls, .choice:not(.on), .interview-summary, .class-room) {
+  border-color: var(--glass-edge);
+  background: var(--glass-nested);
+}
+.glass-workspace :is(.study-grid > button, .teacher-card:not(.on), .lesson:not(.in_progress)) {
+  border-color: var(--glass-edge);
+  background: var(--glass-surface);
+  box-shadow: var(--glass-shadow);
+}
+.content.glass-workspace[data-page] .page-head.learn-head { display: grid; overflow: visible; align-items: center; }
+.glass-workspace .learn-head .learn-eyebrow { color: #e0eee9; }
+.glass-workspace .learn-head .teacher-stage { filter: drop-shadow(0 6px 12px #111c3f62); }
+.glass-workspace .learn-stats span { border-color: #d4e7ff61; background: #c6dbff23; color: #f0f5ff; }
+.glass-workspace .learn-stats strong { color: #fff; }
+
+.content.glass-workspace[data-page="ask"] .ask-composer { border-color: var(--glass-edge); background: var(--glass-surface); }
+.glass-workspace .ask-workspace .taskarea .transcript {
+  border-inline-start: 3px solid var(--focus);
+  background: var(--section-soft);
+}
+.content.glass-workspace[data-page="character"] .char-preview {
+  border-color: var(--glass-edge);
+  background: var(--glass-surface);
+}
+.content.glass-workspace .char-preview .stage {
+  border-radius: 16px;
+  border: 1px solid #ffffff9c;
+  box-shadow: inset 0 -16px 48px #2f3d6a18;
+}
+
+.glass-maintenance { height: 100%; display: flex; min-height: 0; }
+.glass-maintenance .glass-workspace { max-width: 860px; }
+
+.studio.glass-shell { max-width: none; padding: clamp(12px, 2.4vw, 28px); background: var(--glass-canvas); }
+.studio.glass-shell > * { width: min(100%, 1320px); margin-inline: auto; }
+.studio.glass-shell .studio-head { min-height: 0; margin-block: 0; padding: clamp(14px, 2.5vw, 27px); }
+.studio.glass-shell :is(.studio-controls, .studio-pane) {
+  background: var(--glass-surface);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+.studio.glass-shell .studio-pane-head {
+  background: var(--section-soft);
+  border-bottom-color: var(--glass-edge);
+  color: var(--section-color);
+}
+.studio.glass-shell .studio-footer { color: var(--muted); }
+.studio.glass-shell .studio-editor { background: var(--field-surface); }
+
+@media (max-width: 700px) {
+  .content.glass-workspace { border-radius: 19px; }
+  .content.glass-workspace[data-page] :is(.page-head, .ask-workspace > .page-head) { min-height: 100px; border-radius: 14px; }
+}
+@media (max-width: 680px) {
+  .studio.glass-shell { height: auto; min-height: 100%; }
+  .studio.glass-shell .studio-body { min-height: 365px; }
+}
+@media (max-width: 610px) {
+  .studio.glass-shell .studio-head h1 { font-size: 1.55rem; }
+  .studio.glass-shell { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-workspace .switch i, .glass-workspace .switch i::after,
+  .glass-workspace .bar i, .studio.glass-shell button { transition: none; }
+}

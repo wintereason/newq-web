@@ -1,0 +1,23 @@
+/* Shared surfaces and typography for the Windows workspaces. */
+:root {
+  color-scheme: light;
+  --bg: #f3f5fb;
+  --panel: #fff;
+  --side: #edf0f8;
+  --ink: #1c2741;
+  --muted: #52617d;
+  --line: #d9e1ee;
+  --control-line: #98a8c8;
+  --field-surface: #fbfcff;
+  --accent: #3b4fb0;
+  --accent-hover: #2d3d8d;
+  --accent-ink: #fff;
+  --accent-soft: #e9edff;
+  --action-fill: linear-gradient(145deg, #455bc2, #3549a5);
+  --focus: #4b60c4;
+  --ok: #167052;
+  --warn: #895313;
+  --err: #a5354d;
+  --heading: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
